@@ -1,0 +1,4 @@
+package-lock.json
+
+# Writers edit the documents, so table spacing must not block a pull request.
+*.md
