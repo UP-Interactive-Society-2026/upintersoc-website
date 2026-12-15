@@ -12,17 +12,34 @@ These rules apply to every version of the site. For the current work and the del
 6. If the pull request has conflicts, resolve them.
 7. Ask a reviewer for final approval.
 
-At least one developer must review each pull request before the merge.
+At least one developer must review each pull request before the merge. GitHub blocks the merge until another person approves it.
+
+## Checks
+
+GitHub runs four checks on each pull request. To find problems before you push, run the same checks on your computer:
+
+| Check | Command | What it finds |
+| --- | --- | --- |
+| ESLint | `npm run lint` | Code and accessibility mistakes |
+| Prettier | `npm run format:check` | Files with the wrong format |
+| TypeScript | `npm run typecheck` | Type errors |
+| Build | `npm run build` | Problems that stop the site from building |
+
+If Prettier fails, run `npm run format`. It corrects the files for you.
 
 ## From pull request to live site
+
+The hosting service is not connected yet, so there are no preview links and no live site. Until then, QA runs the branch on a computer. The [README](README.md) explains how.
+
+After the hosting service is connected, each change follows these steps:
 
 1. The hosting service creates a preview link for your pull request.
 2. QA tests the preview link.
 3. If QA finds a problem, fix it in the same pull request.
 4. A reviewer approves the pull request.
-5. Merge the pull request into `main`. The live site then updates automatically.
+5. Merge the pull request into `main`. GitHub combines its commits into one. The live site then updates automatically.
 
-Do not push directly to `main`, because every change to `main` goes live.
+Nobody can push directly to `main`, because every change to `main` goes live.
 
 ## Commit messages
 
@@ -40,3 +57,5 @@ For example: `feat: add the About page`.
 | `enh` | Code or style improvements, and the removal of logs |
 | `fix` | Corrections to logic and errors |
 | `integ` | API calls and connections to external services |
+| `docs` | Documentation |
+| `chore` | Project setup, checks, and package updates |
