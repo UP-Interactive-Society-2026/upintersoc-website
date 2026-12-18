@@ -14,6 +14,6 @@ body {
 }
 
 a:focus-visible {
-  outline: 3px solid #004771;
+  outline: 3px solid var(--color-primary);
   outline-offset: 4px;
 }

@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import Container from "@/components/container";
+import NumberedCard from "@/components/numbered-card";
+import SectionHeading from "@/components/section-heading";
 
 const heroBackgroundStyle: CSSProperties = {
   backgroundColor: "#f1f1e6",
@@ -34,6 +37,12 @@ const heroRingAfterStyle: CSSProperties = {
   boxShadow: "0 0 0 36px rgba(0, 71, 113, 0.04)",
 };
 
+const activities = [
+  { title: "[Activity 1]", description: "[Activity 1 description]" },
+  { title: "[Activity 2]", description: "[Activity 2 description]" },
+  { title: "[Activity 3]", description: "[Activity 3 description]" },
+];
+
 export default function Home() {
   return (
     <main className="min-h-[calc(100vh-84px)] w-full pb-24">
@@ -60,45 +69,29 @@ export default function Home() {
         </div>
       </section>
 
-      <section
-        className="mx-auto w-[calc(100%-40px)] max-w-295 pt-18 max-sm:w-[calc(100%-28px)]"
+      <Container
+        as="section"
+        className="pt-18"
         aria-labelledby="activities-title"
       >
         <div className="mb-9 max-w-162.5">
-          <p className="mb-3 text-[0.78rem] font-extrabold tracking-[0.14em] uppercase">
-            Our community
-          </p>
-          <h2
-            className="m-0 text-[clamp(2rem,5vw,4.2rem)] leading-[1.05] tracking-[-0.04em]"
+          <SectionHeading
+            eyebrow="Our community"
+            title="What we do"
             id="activities-title"
-          >
-            What we do
-          </h2>
+          />
         </div>
-        <div className="grid grid-cols-3 gap-4.5 max-md:grid-cols-1">
-          <article className="min-h-65 rounded-3xl border border-primary/20 bg-secondary/88 p-7 even:bg-primary even:text-secondary max-md:min-h-0">
-            <span className="mb-14.5 grid size-11 place-items-center rounded-full border border-current text-[0.78rem] font-extrabold max-md:mb-9">
-              01
-            </span>
-            <h3 className="mb-2 text-[1.35rem] font-bold">[Activity 1]</h3>
-            <p className="m-0 opacity-80">[Activity 1 description]</p>
-          </article>
-          <article className="min-h-65 rounded-3xl border border-primary/20 bg-secondary/88 p-7 even:bg-primary even:text-secondary max-md:min-h-0">
-            <span className="mb-14.5 grid size-11 place-items-center rounded-full border border-current text-[0.78rem] font-extrabold max-md:mb-9">
-              02
-            </span>
-            <h3 className="mb-2 text-[1.35rem] font-bold">[Activity 2]</h3>
-            <p className="m-0 opacity-80">[Activity 2 description]</p>
-          </article>
-          <article className="min-h-65 rounded-3xl border border-primary/20 bg-secondary/88 p-7 even:bg-primary even:text-secondary max-md:min-h-0">
-            <span className="mb-14.5 grid size-11 place-items-center rounded-full border border-current text-[0.78rem] font-extrabold max-md:mb-9">
-              03
-            </span>
-            <h3 className="mb-2 text-[1.35rem] font-bold">[Activity 3]</h3>
-            <p className="m-0 opacity-80">[Activity 3 description]</p>
-          </article>
+        <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
+          {activities.map(({ title, description }, index) => (
+            <NumberedCard
+              key={title}
+              number={index + 1}
+              title={title}
+              description={description}
+            />
+          ))}
         </div>
-      </section>
+      </Container>
     </main>
   );
 }
