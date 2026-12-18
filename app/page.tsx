@@ -1,8 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import Container from "@/components/container";
-import NumberedCard from "@/components/numbered-card";
-import SectionHeading from "@/components/section-heading";
+import Container from "@/components/ui/container";
+import NumberedCard from "@/components/ui/numbered-card";
+import SectionHeading from "@/components/ui/section-heading";
 
 const heroBackgroundStyle: CSSProperties = {
   backgroundColor: "#f1f1e6",

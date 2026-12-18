@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Footer from "@/components/footer";
-import NavigationBar from "@/components/navigation-bar";
+import Footer from "@/components/layout/footer";
+import NavigationBar from "@/components/layout/navigation-bar";
 import "./globals.css";
 
 export const metadata: Metadata = {

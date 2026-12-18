@@ -1,6 +1,6 @@
-import ButtonLink from "@/components/button-link";
-import Container from "@/components/container";
-import { Eyebrow } from "@/components/section-heading";
+import ButtonLink from "@/components/ui/button-link";
+import Container from "@/components/ui/container";
+import { Eyebrow } from "@/components/ui/section-heading";
 
 export default function NotFound() {
   return (

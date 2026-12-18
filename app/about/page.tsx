@@ -1,6 +1,6 @@
-import Container from "@/components/container";
-import NumberedCard from "@/components/numbered-card";
-import SectionHeading from "@/components/section-heading";
+import Container from "@/components/ui/container";
+import NumberedCard from "@/components/ui/numbered-card";
+import SectionHeading from "@/components/ui/section-heading";
 
 const pillars = [
   { eyebrow: "Mission", title: "[Mission]" },
