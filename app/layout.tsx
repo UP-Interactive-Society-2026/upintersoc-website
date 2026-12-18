@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
+import { Outfit } from "next/font/google";
 import Footer from "@/components/layout/footer";
 import NavigationBar from "@/components/layout/navigation-bar";
 import "./globals.css";
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
+});
 
 export const metadata: Metadata = {
   title: "UP Interactive Society",
@@ -11,8 +17,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-secondary text-primary antialiased">
+    <html lang="en" className={outfit.variable}>
+      <body className="min-h-screen bg-secondary font-sans text-primary antialiased">
         <NavigationBar />
         {children}
         <Footer />
