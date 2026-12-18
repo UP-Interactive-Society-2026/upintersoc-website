@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import Footer from "@/components/layout/footer";
 import NavigationBar from "@/components/layout/navigation-bar";
+import ScrollToTop from "@/components/layout/scroll-to-top";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={outfit.variable}>
       <body className="min-h-screen bg-secondary font-sans text-primary antialiased">
         <NavigationBar />
+        <ScrollToTop />
         {children}
         <Footer />
       </body>
