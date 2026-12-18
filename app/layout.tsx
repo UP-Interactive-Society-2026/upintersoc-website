@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Footer from "@/components/footer";
+import NavigationBar from "@/components/navigation-bar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,7 +12,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className="min-h-screen bg-secondary text-primary antialiased">
+        <NavigationBar />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
