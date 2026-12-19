@@ -3,8 +3,8 @@ import NumberedCard from "@/components/ui/numbered-card";
 import SectionHeading from "@/components/ui/section-heading";
 
 const pillars = [
-  { eyebrow: "Mission", title: "[Mission]" },
-  { eyebrow: "Vision", title: "[Vision]" },
+  { eyebrow: "Mission", title: "[Mission]", className: "bg-blue/10" },
+  { eyebrow: "Vision", title: "[Vision]", className: "bg-green/15" },
 ];
 
 const values = [
@@ -29,17 +29,21 @@ export default function About() {
 
       <div className="grid gap-18">
         <section className="rounded-3xl bg-primary p-[clamp(28px,5vw,64px)] text-secondary sm:rounded-4xl">
-          <SectionHeading eyebrow="Who we are" title="[Who we are]" />
+          <SectionHeading
+            tone="dark"
+            eyebrow="Who we are"
+            title="[Who we are]"
+          />
           <p className="mt-6 max-w-195 text-[1.1rem]">
             [Who we are description]
           </p>
         </section>
 
         <div className="grid grid-cols-1 gap-4.5 md:grid-cols-2">
-          {pillars.map(({ eyebrow, title }) => (
+          {pillars.map(({ eyebrow, title, className }) => (
             <section
               key={eyebrow}
-              className="min-h-70 rounded-3xl border border-primary/20 bg-primary/8 p-[clamp(28px,4vw,48px)]"
+              className={`min-h-70 rounded-3xl border border-primary/20 p-[clamp(28px,4vw,48px)] ${className}`}
             >
               <SectionHeading eyebrow={eyebrow} title={title} />
             </section>

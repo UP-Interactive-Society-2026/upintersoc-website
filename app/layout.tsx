@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${redHatDisplay.variable}`}>
-      <body className="min-h-screen bg-secondary font-sans text-primary antialiased">
+      <body className="min-h-screen bg-secondary font-sans text-ink antialiased">
         <NavigationBar />
         <ScrollToTop />
         {children}

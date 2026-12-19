@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
+  /* Only brand colors exist: this removes Tailwind's default palette */
+  --color-*: initial;
+
+  /* Primary */
   --color-primary: #004771;
-  --color-secondary: #f1f1e6;
+  --color-blue: #006f93;
+  --color-teal: #00989f;
+  --color-green: #00be94;
+  --color-lime: #8fdf7e;
+
+  /* Accent */
+  --color-accent: #f9f871;
+  --color-amber: #e19f20;
+  --color-brown: #8a7356;
+
+  /* Body */
+  --color-ink: #222222; /* Body (black) */
+  --color-secondary: #f3faff; /* Body (white), the page background */
 }
 
 @theme inline {
@@ -28,6 +44,10 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
+footer a:focus-visible {
+  outline-color: var(--color-accent);
+}
+
 ::view-transition-old(*),
 ::view-transition-new(*),
 ::view-transition-group(*) {
@@ -51,7 +71,7 @@ a:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: color-mix(in srgb, var(--color-primary) 85%, black);
+  background: var(--color-blue);
 }
 
 /* Firefox */

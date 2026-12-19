@@ -10,7 +10,7 @@ export default function NotFound() {
     >
       <div>
         <Eyebrow>Lost in the network</Eyebrow>
-        <h1 className="text-[clamp(2.8rem,8vw,6rem)] leading-[0.94] tracking-[-0.06em]">
+        <h1 className="text-[clamp(2.8rem,8vw,6rem)] leading-[0.94] tracking-[-0.06em] text-primary">
           Page not found
         </h1>
         <p className="mt-6 mb-8 max-w-120 text-[1.1rem]">
@@ -21,7 +21,7 @@ export default function NotFound() {
       </div>
 
       <p
-        className="order-first text-[clamp(7rem,22vw,16rem)] leading-[0.8] font-black text-primary/15 md:order-last md:text-right"
+        className="order-first text-[clamp(7rem,22vw,16rem)] leading-[0.8] font-black text-teal/20 md:order-last md:text-right"
         aria-hidden="true"
       >
         404

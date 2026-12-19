@@ -5,7 +5,7 @@ import NumberedCard from "@/components/ui/numbered-card";
 import SectionHeading from "@/components/ui/section-heading";
 
 const heroBackgroundStyle: CSSProperties = {
-  backgroundColor: "#f1f1e6",
+  backgroundColor: "var(--color-secondary)",
   backgroundImage:
     "linear-gradient(rgba(0, 71, 113, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 71, 113, 0.055) 1px, transparent 1px)",
   backgroundSize: "48px 48px",
@@ -14,7 +14,7 @@ const heroBackgroundStyle: CSSProperties = {
 const heroRingStyle: CSSProperties = {
   position: "absolute",
   aspectRatio: "1",
-  border: "1px solid rgba(0, 71, 113, 0.16)",
+  border: "1px solid color-mix(in srgb, var(--color-blue) 35%, transparent)",
   borderRadius: "9999px",
   pointerEvents: "none",
 };
@@ -26,7 +26,7 @@ const heroRingBeforeStyle: CSSProperties = {
   width: "min(48rem, 80vw)",
   transform: "translateY(-50%)",
   boxShadow:
-    "0 0 0 48px rgba(0, 71, 113, 0.05), 0 0 0 96px rgba(0, 71, 113, 0.035)",
+    "0 0 0 48px color-mix(in srgb, var(--color-teal) 8%, transparent), 0 0 0 96px color-mix(in srgb, var(--color-green) 10%, transparent)",
 };
 
 const heroRingAfterStyle: CSSProperties = {
@@ -34,7 +34,8 @@ const heroRingAfterStyle: CSSProperties = {
   right: "25%",
   bottom: "-35%",
   width: "24rem",
-  boxShadow: "0 0 0 36px rgba(0, 71, 113, 0.04)",
+  border: "1px solid color-mix(in srgb, var(--color-green) 45%, transparent)",
+  boxShadow: "0 0 0 36px color-mix(in srgb, var(--color-green) 8%, transparent)",
 };
 
 const activities = [
@@ -53,10 +54,10 @@ export default function Home() {
         <div aria-hidden="true" style={heroRingBeforeStyle} />
         <div aria-hidden="true" style={heroRingAfterStyle} />
         <div className="relative z-10 mx-auto flex h-[calc(100svh-84px)] w-[calc(100%-40px)] max-w-295 flex-col justify-center max-sm:w-[calc(100%-28px)]">
-          <h1 className="text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.94] tracking-[-0.06em]">
+          <h1 className="text-[clamp(3.2rem,8vw,7.5rem)] leading-[0.94] tracking-[-0.06em] text-primary">
             UP Intersoc
           </h1>
-          <p className="mt-7 mb-8 max-w-152.5 text-[clamp(1.1rem,2vw,1.35rem)]">
+          <p className="mt-7 mb-8 max-w-152.5 text-[clamp(1.1rem,2vw,1.35rem)] text-blue">
             UP Interactive Society is the Computer Science student organization
             at UP Tacloban.
           </p>

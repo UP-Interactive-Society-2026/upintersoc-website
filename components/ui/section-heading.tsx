@@ -3,16 +3,32 @@ const headingStyles = {
   h2: "text-[clamp(2rem,5vw,4.2rem)] leading-[1.05] tracking-[-0.04em]",
 };
 
+const tones = {
+  light: { eyebrow: "text-blue", heading: "text-primary" },
+  dark: { eyebrow: "text-lime", heading: "text-secondary" },
+};
+
+type Tone = keyof typeof tones;
+
 type SectionHeadingProps = {
   eyebrow: string;
   title: string;
   id?: string;
   as?: keyof typeof headingStyles;
+  tone?: Tone;
 };
 
-export function Eyebrow({ children }: { children: string }) {
+export function Eyebrow({
+  children,
+  tone = "light",
+}: {
+  children: string;
+  tone?: Tone;
+}) {
   return (
-    <p className="mb-3 text-[0.78rem] font-extrabold tracking-[0.14em] uppercase">
+    <p
+      className={`mb-3 text-[0.78rem] font-extrabold tracking-[0.14em] uppercase ${tones[tone].eyebrow}`}
+    >
       {children}
     </p>
   );
@@ -23,11 +39,12 @@ export default function SectionHeading({
   title,
   id,
   as: Tag = "h2",
+  tone = "light",
 }: SectionHeadingProps) {
   return (
     <>
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <Tag id={id} className={headingStyles[Tag]}>
+      <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+      <Tag id={id} className={`${headingStyles[Tag]} ${tones[tone].heading}`}>
         {title}
       </Tag>
     </>

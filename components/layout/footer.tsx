@@ -12,6 +12,8 @@ const quickLinks = [
   { label: "About", href: "/about" },
 ];
 
+const linkClassName = "transition-colors hover:text-accent";
+
 function FooterSection({
   id,
   title,
@@ -24,7 +26,7 @@ function FooterSection({
   return (
     <section aria-labelledby={id}>
       <h2
-        className="mb-4.5 text-[0.78rem] font-bold tracking-[0.12em] uppercase"
+        className="mb-4.5 text-[0.78rem] font-bold tracking-[0.12em] text-accent uppercase"
         id={id}
       >
         {title}
@@ -45,11 +47,11 @@ export default function Footer() {
           >
             UP Interactive Society
           </h2>
-          <p>The Computer Science student organization at UP Tacloban.</p>
+          <p>The BS Computer Science student organization at UP Tacloban.</p>
         </section>
 
         <FooterSection id="contact-heading" title="Contact">
-          <address className="not-italic opacity-80">
+          <address className="not-italic">
             <p>[Email address]</p>
             <p>UP Tacloban</p>
           </address>
@@ -59,7 +61,12 @@ export default function Footer() {
           <ul className="grid gap-2">
             {socialLinks.map(({ label, href }) => (
               <li key={href}>
-                <a href={href} target="_blank" rel="noreferrer">
+                <a
+                  className={linkClassName}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {label}
                 </a>
               </li>
@@ -71,7 +78,9 @@ export default function Footer() {
           <ul className="grid gap-2">
             {quickLinks.map(({ label, href }) => (
               <li key={href}>
-                <Link href={href}>{label}</Link>
+                <Link className={linkClassName} href={href}>
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>

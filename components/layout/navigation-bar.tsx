@@ -12,7 +12,7 @@ const linkClassName =
 
 export default function NavigationBar() {
   return (
-    <header className="sticky top-0 z-10 border-b border-primary/20 bg-secondary/94 backdrop-blur-xl">
+    <header className="sticky top-0 z-10 border-b border-primary/20 bg-secondary/94 text-primary backdrop-blur-xl">
       <Container
         as="nav"
         className="flex min-h-18 items-center justify-between gap-8 sm:min-h-21"
