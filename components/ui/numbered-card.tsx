@@ -12,7 +12,7 @@ export default function NumberedCard({
   description,
 }: NumberedCardProps) {
   return (
-    <Tag className="group min-h-0 rounded-3xl border border-primary/20 bg-secondary/88 p-7 even:bg-primary even:text-secondary md:min-h-65">
+    <Tag className="group min-h-0 rounded-xl border border-primary/20 bg-secondary/88 p-7 even:bg-primary even:text-secondary md:min-h-65">
       <span
         className="mb-9 grid size-11 place-items-center rounded-full bg-primary text-[0.78rem] font-extrabold text-secondary group-even:bg-secondary group-even:text-primary md:mb-14.5"
         aria-hidden="true"

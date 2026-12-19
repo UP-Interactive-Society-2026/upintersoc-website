@@ -5,7 +5,7 @@ const headingStyles = {
 
 const tones = {
   light: { eyebrow: "text-blue", heading: "text-primary" },
-  dark: { eyebrow: "text-lime", heading: "text-secondary" },
+  dark: { eyebrow: "text-accent", heading: "text-secondary" },
 };
 
 type Tone = keyof typeof tones;

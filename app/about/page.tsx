@@ -4,7 +4,7 @@ import SectionHeading from "@/components/ui/section-heading";
 
 const pillars = [
   { eyebrow: "Mission", title: "[Mission]", className: "bg-blue/10" },
-  { eyebrow: "Vision", title: "[Vision]", className: "bg-green/15" },
+  { eyebrow: "Vision", title: "[Vision]", className: "bg-blue/10" },
 ];
 
 const values = [
@@ -28,7 +28,7 @@ export default function About() {
       </section>
 
       <div className="grid gap-18">
-        <section className="rounded-3xl bg-primary p-[clamp(28px,5vw,64px)] text-secondary sm:rounded-4xl">
+        <section className="rounded-xl bg-primary p-[clamp(28px,5vw,64px)] text-secondary">
           <SectionHeading
             tone="dark"
             eyebrow="Who we are"
@@ -43,7 +43,7 @@ export default function About() {
           {pillars.map(({ eyebrow, title, className }) => (
             <section
               key={eyebrow}
-              className={`min-h-70 rounded-3xl border border-primary/20 p-[clamp(28px,4vw,48px)] ${className}`}
+              className={`min-h-70 rounded-xl border border-primary/20 p-[clamp(28px,4vw,48px)] ${className}`}
             >
               <SectionHeading eyebrow={eyebrow} title={title} />
             </section>
