@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/container";
 
@@ -23,14 +24,16 @@ export default function NavigationBar() {
           href="/"
           aria-label="UP Interactive Society home"
         >
-          <span
-            className="grid size-9.5 place-items-center rounded-full bg-primary text-[0.78rem] font-bold tracking-[0.08em] text-secondary sm:size-11"
-            aria-hidden="true"
-          >
-            UP
-          </span>
+          <Image
+            src="/Intersoc Official Logo.png"
+            alt=""
+            width={44}
+            height={44}
+            className="h-9.5 w-auto sm:h-11"
+            priority
+          />
           <span className="hidden text-[0.95rem] tracking-[0.02em] sm:block">
-            Interactive Society
+            UP Interactive Society
           </span>
         </Link>
 
