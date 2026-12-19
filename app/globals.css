@@ -6,7 +6,17 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-outfit);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-red-hat-display);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-red-hat-display);
+    font-weight: 700;
+  }
 }
 
 html {
