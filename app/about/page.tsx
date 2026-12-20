@@ -28,12 +28,8 @@ export default function About() {
       </section>
 
       <div className="grid gap-18">
-        <section className="rounded-xl bg-primary p-[clamp(28px,5vw,64px)] text-secondary">
-          <SectionHeading
-            tone="dark"
-            eyebrow="Who we are"
-            title="[Who we are]"
-          />
+        <section>
+          <SectionHeading eyebrow="Who we are" title="[Who we are]" />
           <p className="mt-6 max-w-195 text-[1.1rem]">
             [Who we are description]
           </p>

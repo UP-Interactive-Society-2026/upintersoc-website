@@ -77,7 +77,7 @@ export default function Home() {
       >
         <div className="mb-9 max-w-162.5">
           <SectionHeading
-            eyebrow="Our community"
+            eyebrow="Our organization"
             title="What we do"
             id="activities-title"
           />
