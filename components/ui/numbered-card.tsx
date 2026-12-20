@@ -16,12 +16,12 @@ export default function NumberedCard({
   description,
 }: NumberedCardProps) {
   return (
-    <Tag className="group min-h-0 rounded-xl border border-primary/20 bg-secondary/88 p-7 even:bg-primary even:text-secondary md:min-h-65">
+    <Tag className="group min-h-0 rounded-xl border border-primary/20 bg-secondary/88 p-7 text-center even:bg-primary even:text-secondary md:min-h-65">
       <span
-        className="mb-9 grid size-11 place-items-center rounded-full bg-primary text-[0.78rem] font-extrabold text-secondary group-even:bg-secondary group-even:text-primary md:mb-14.5"
+        className="mx-auto mb-6 grid size-24 place-items-center rounded-full bg-primary/10 text-[0.95rem] font-extrabold text-primary group-even:bg-secondary/15 group-even:text-secondary"
         aria-hidden="true"
       >
-        {Icon ? <Icon className="size-5" /> : String(number).padStart(2, "0")}
+        {Icon ? <Icon className="size-10" /> : String(number).padStart(2, "0")}
       </span>
       <h3 className="mb-2 text-[1.35rem] font-bold text-primary group-even:text-secondary">
         {title}

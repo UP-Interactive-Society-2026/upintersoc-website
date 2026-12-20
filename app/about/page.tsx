@@ -12,14 +12,14 @@ import SectionHeading from "@/components/ui/section-heading";
 const pillars = [
   {
     icon: LuTarget,
-    eyebrow: "Mission",
-    title: "[Mission]",
+    title: "Mission",
+    description: "[Mission]",
     className: "bg-blue/10",
   },
   {
     icon: LuEye,
-    eyebrow: "Vision",
-    title: "[Vision]",
+    title: "Vision",
+    description: "[Vision]",
     className: "bg-blue/10",
   },
 ];
@@ -65,18 +65,21 @@ export default function About() {
         </section>
 
         <div className="grid grid-cols-1 gap-4.5 md:grid-cols-2">
-          {pillars.map(({ icon: Icon, eyebrow, title, className }) => (
+          {pillars.map(({ icon: Icon, title, description, className }) => (
             <section
-              key={eyebrow}
-              className={`min-h-70 rounded-xl border border-primary/20 p-[clamp(28px,4vw,48px)] ${className}`}
+              key={title}
+              className={`min-h-70 rounded-xl border border-primary/20 p-[clamp(28px,4vw,48px)] text-center ${className}`}
             >
               <span
-                className="mb-6 grid size-11 place-items-center rounded-full bg-primary text-secondary"
+                className="mx-auto mb-6 grid size-11 place-items-center rounded-full bg-primary text-secondary"
                 aria-hidden="true"
               >
                 <Icon className="size-5" />
               </span>
-              <SectionHeading eyebrow={eyebrow} title={title} />
+              <h2 className="text-[clamp(2rem,5vw,4.2rem)] leading-[1.05] tracking-[-0.04em] text-primary">
+                {title}
+              </h2>
+              <p className="mt-4 text-[1.1rem]">{description}</p>
             </section>
           ))}
         </div>
