@@ -16,6 +16,7 @@ Rather than relying on stock photography or heavy client-side graphics, the visu
 
 - **Coordinate Grid**: The Home hero layers a subtle `48px × 48px` hairline grid (`rgba(0, 71, 113, 0.055)`) over `secondary` (`#f3faff`), anchoring the page in an engineering and systems aesthetic.
 - **Concentric Rings**: Decorative `pointer-events-none` circular rings (`blue`, `teal`, `green` box-shadow halos) create depth and motion-like focal energy on the hero while staying purely CSS-driven and hidden from assistive technology (`aria-hidden="true"`).
+- **Line Icons**: Icons come from `react-icons` (Lucide `Lu*` set, plus `Fa6` for social brands) and are always decorative (`aria-hidden="true"`), appearing in `NumberedCard` badges, Mission and Vision cards, footer contact details, and buttons.
 - **Fluid Typographic Scale**: Headings scale smoothly via `clamp()` instead of relying solely on stepped breakpoints, preserving editorial punch on both mobile and desktop screens.
 
 ## 3. Polarity & Rhythmic Contrast
@@ -44,5 +45,5 @@ Every visual choice is paired with performance and usability constraints from `d
 - **Keyboard & Screen Reader Parity**:
   - Distinct `:focus-visible` outlines (`3px solid` with `4px` offset) switch from `primary` on light surfaces to `accent` inside the dark `footer`.
   - Semantic landmarks (`header`, `nav`, `main`, `section`, `footer`, `address`) and proper heading order (`h1` → `h2` → `h3`) preserve document structure.
-  - Decorative elements (hero rings, numbered badges, oversized `404` numeral, logo beside visible wordmark) are marked `aria-hidden="true"` or `alt=""`.
+  - Decorative elements (hero rings, icon badges, oversized `404` numeral, logo beside visible wordmark) are marked `aria-hidden="true"` or `alt=""`.
 - **Minimal Client JavaScript**: Pages and UI components remain Server Components by default; browser-only behavior (`ScrollToTop`) is isolated into a small `"use client"` leaf component.

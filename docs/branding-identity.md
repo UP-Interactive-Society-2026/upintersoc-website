@@ -80,3 +80,9 @@ Fonts are loaded via `next/font/google` in `app/layout.tsx` and bound to CSS var
   - **Facebook**: <https://www.facebook.com/upintersoc>
   - **Instagram**: <https://www.instagram.com/upintersoc>
   - **X**: <https://x.com/upintersoc>
+
+## 6. Iconography
+
+- **Library**: `react-icons`; Lucide (`react-icons/lu`) for UI icons and Font Awesome 6 (`react-icons/fa6`) for social brand marks.
+- **Usage**: `NumberedCard` badges (`LuCode`, `LuUsers`, `LuTrophy` on Home; `LuLightbulb`, `LuHandshake`, `LuShieldCheck` on About), Mission and Vision cards (`LuTarget`, `LuEye`), footer contact and social links (`LuMail`, `LuMapPin`, `FaFacebookF`, `FaInstagram`, `FaXTwitter`), and buttons (`LuArrowRight`, `LuHouse`).
+- **Treatment**: Decorative icons are `aria-hidden="true"`; icon-only links carry a visually hidden label.
