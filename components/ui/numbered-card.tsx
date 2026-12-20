@@ -1,6 +1,9 @@
+import type { IconType } from "react-icons";
+
 type NumberedCardProps = {
   as?: "article" | "li";
-  number: number;
+  number?: number;
+  icon?: IconType;
   title: string;
   description: string;
 };
@@ -8,6 +11,7 @@ type NumberedCardProps = {
 export default function NumberedCard({
   as: Tag = "article",
   number,
+  icon: Icon,
   title,
   description,
 }: NumberedCardProps) {
@@ -17,7 +21,7 @@ export default function NumberedCard({
         className="mb-9 grid size-11 place-items-center rounded-full bg-primary text-[0.78rem] font-extrabold text-secondary group-even:bg-secondary group-even:text-primary md:mb-14.5"
         aria-hidden="true"
       >
-        {String(number).padStart(2, "0")}
+        {Icon ? <Icon className="size-5" /> : String(number).padStart(2, "0")}
       </span>
       <h3 className="mb-2 text-[1.35rem] font-bold text-primary group-even:text-secondary">
         {title}

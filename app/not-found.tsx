@@ -1,3 +1,4 @@
+import { LuHouse } from "react-icons/lu";
 import ButtonLink from "@/components/ui/button-link";
 import Container from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/section-heading";
@@ -86,7 +87,7 @@ function NotFoundBackground() {
       aria-hidden="true"
       viewBox="0 0 1200 700"
       preserveAspectRatio="xMaxYMid slice"
-      className="pointer-events-none absolute inset-0 -z-10 size-full opacity-60 md:opacity-100 md:[mask-image:linear-gradient(to_right,transparent,black_55%)]"
+      className="pointer-events-none absolute inset-0 -z-10 size-full opacity-60 md:opacity-100 md:mask-[linear-gradient(to_right,transparent,black_55%)]"
     >
       {pages.map((page) => (
         <MissingPage key={`${page.x}-${page.y}`} {...page} />
@@ -136,7 +137,10 @@ export default function NotFound() {
             The address may be misspelled, or the page may have moved. Go back
             to the Home page to find what you need.
           </p>
-          <ButtonLink href="/">Go to the Home page</ButtonLink>
+          <ButtonLink href="/">
+            <LuHouse aria-hidden="true" className="size-5" />
+            Go to the Home page
+          </ButtonLink>
         </div>
 
         <p

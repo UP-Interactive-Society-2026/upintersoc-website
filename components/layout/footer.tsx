@@ -1,22 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
+import { FaFacebookF, FaInstagram, FaXTwitter } from "react-icons/fa6";
+import { LuMail, LuMapPin } from "react-icons/lu";
 import Container from "@/components/ui/container";
 
-type FooterLink = { label: string; href: string; external?: boolean };
+type FooterLink = {
+  label: string;
+  href: string;
+  external?: boolean;
+  icon?: IconType;
+};
 
 const socialLinks: FooterLink[] = [
   {
     label: "Facebook",
     href: "https://www.facebook.com/upintersoc",
     external: true,
+    icon: FaFacebookF,
   },
   {
     label: "Instagram",
     href: "https://www.instagram.com/upintersoc",
     external: true,
+    icon: FaInstagram,
   },
-  { label: "X", href: "https://x.com/upintersoc", external: true },
+  {
+    label: "X",
+    href: "https://x.com/upintersoc",
+    external: true,
+    icon: FaXTwitter,
+  },
 ];
 
 const quickLinks: FooterLink[] = [
@@ -24,26 +39,46 @@ const quickLinks: FooterLink[] = [
   { label: "About", href: "/about" },
 ];
 
-const textLinkClassName = "opacity-90 transition-opacity hover:opacity-100";
+const contactDetails = [
+  { icon: LuMail, text: "[Email address]" },
+  { icon: LuMapPin, text: "UP Tacloban" },
+];
 
-const pillLinkClassName =
-  "inline-flex min-h-11 items-center rounded-full border border-secondary/30 px-5 text-[0.9rem] font-bold opacity-90 transition hover:border-secondary hover:opacity-100";
+const textLinkClassName = "opacity-80 transition-opacity hover:opacity-100";
+
+const socialLinkClassName =
+  "inline-flex size-11 items-center justify-center rounded-full border border-secondary/30 opacity-90 transition hover:border-secondary hover:opacity-100";
 
 function FooterAnchor({
   label,
   href,
   external,
+  icon: Icon,
+  iconOnly = false,
   className,
-}: FooterLink & { className: string }) {
+}: FooterLink & { className: string; iconOnly?: boolean }) {
+  const content = (
+    <>
+      {Icon && (
+        <Icon
+          aria-hidden="true"
+          className={iconOnly ? "size-5" : "size-4 shrink-0"}
+        />
+      )}
+      {iconOnly ? <span className="sr-only">{label}</span> : label}
+    </>
+  );
+
   if (external) {
     return (
       <a
         className={className}
         href={href}
+        title={iconOnly ? label : undefined}
         target="_blank"
         rel="noopener noreferrer"
       >
-        {label}
+        {content}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     );
@@ -51,7 +86,7 @@ function FooterAnchor({
 
   return (
     <Link className={className} href={href}>
-      {label}
+      {content}
     </Link>
   );
 }
@@ -122,7 +157,11 @@ export default function Footer() {
             <ul className="flex flex-wrap gap-3">
               {socialLinks.map((link) => (
                 <li key={link.href}>
-                  <FooterAnchor {...link} className={pillLinkClassName} />
+                  <FooterAnchor
+                    {...link}
+                    iconOnly
+                    className={socialLinkClassName}
+                  />
                 </li>
               ))}
             </ul>
@@ -141,9 +180,13 @@ export default function Footer() {
           </FooterSection>
 
           <FooterSection id="contact-heading" title="Contact">
-            <address className="not-italic">
-              <p>[Email address]</p>
-              <p>UP Tacloban</p>
+            <address className="grid gap-2 not-italic">
+              {contactDetails.map(({ icon: Icon, text }) => (
+                <p key={text} className="flex items-start gap-2.5">
+                  <Icon aria-hidden="true" className="mt-1 size-4 shrink-0" />
+                  {text}
+                </p>
+              ))}
             </address>
           </FooterSection>
         </div>

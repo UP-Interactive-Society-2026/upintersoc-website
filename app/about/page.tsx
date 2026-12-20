@@ -1,16 +1,45 @@
+import {
+  LuEye,
+  LuHandshake,
+  LuLightbulb,
+  LuShieldCheck,
+  LuTarget,
+} from "react-icons/lu";
 import Container from "@/components/ui/container";
 import NumberedCard from "@/components/ui/numbered-card";
 import SectionHeading from "@/components/ui/section-heading";
 
 const pillars = [
-  { eyebrow: "Mission", title: "[Mission]", className: "bg-blue/10" },
-  { eyebrow: "Vision", title: "[Vision]", className: "bg-blue/10" },
+  {
+    icon: LuTarget,
+    eyebrow: "Mission",
+    title: "[Mission]",
+    className: "bg-blue/10",
+  },
+  {
+    icon: LuEye,
+    eyebrow: "Vision",
+    title: "[Vision]",
+    className: "bg-blue/10",
+  },
 ];
 
 const values = [
-  { title: "[Value 1]", description: "[Value 1 description]" },
-  { title: "[Value 2]", description: "[Value 2 description]" },
-  { title: "[Value 3]", description: "[Value 3 description]" },
+  {
+    icon: LuLightbulb,
+    title: "[Value 1]",
+    description: "[Value 1 description]",
+  },
+  {
+    icon: LuHandshake,
+    title: "[Value 2]",
+    description: "[Value 2 description]",
+  },
+  {
+    icon: LuShieldCheck,
+    title: "[Value 3]",
+    description: "[Value 3 description]",
+  },
 ];
 
 export default function About() {
@@ -36,11 +65,17 @@ export default function About() {
         </section>
 
         <div className="grid grid-cols-1 gap-4.5 md:grid-cols-2">
-          {pillars.map(({ eyebrow, title, className }) => (
+          {pillars.map(({ icon: Icon, eyebrow, title, className }) => (
             <section
               key={eyebrow}
               className={`min-h-70 rounded-xl border border-primary/20 p-[clamp(28px,4vw,48px)] ${className}`}
             >
+              <span
+                className="mb-6 grid size-11 place-items-center rounded-full bg-primary text-secondary"
+                aria-hidden="true"
+              >
+                <Icon className="size-5" />
+              </span>
               <SectionHeading eyebrow={eyebrow} title={title} />
             </section>
           ))}
@@ -58,11 +93,12 @@ export default function About() {
             />
           </div>
           <ul className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
-            {values.map(({ title, description }, index) => (
+            {values.map(({ icon, title, description }, index) => (
               <NumberedCard
                 as="li"
                 key={title}
                 number={index + 1}
+                icon={icon}
                 title={title}
                 description={description}
               />

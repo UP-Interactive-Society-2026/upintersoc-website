@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { LuArrowRight, LuCode, LuTrophy, LuUsers } from "react-icons/lu";
 import Container from "@/components/ui/container";
 import NumberedCard from "@/components/ui/numbered-card";
 import SectionHeading from "@/components/ui/section-heading";
@@ -35,13 +36,26 @@ const heroRingAfterStyle: CSSProperties = {
   bottom: "-35%",
   width: "24rem",
   border: "1px solid color-mix(in srgb, var(--color-green) 45%, transparent)",
-  boxShadow: "0 0 0 36px color-mix(in srgb, var(--color-green) 8%, transparent)",
+  boxShadow:
+    "0 0 0 36px color-mix(in srgb, var(--color-green) 8%, transparent)",
 };
 
 const activities = [
-  { title: "[Activity 1]", description: "[Activity 1 description]" },
-  { title: "[Activity 2]", description: "[Activity 2 description]" },
-  { title: "[Activity 3]", description: "[Activity 3 description]" },
+  {
+    icon: LuCode,
+    title: "[Activity 1]",
+    description: "[Activity 1 description]",
+  },
+  {
+    icon: LuUsers,
+    title: "[Activity 2]",
+    description: "[Activity 2 description]",
+  },
+  {
+    icon: LuTrophy,
+    title: "[Activity 3]",
+    description: "[Activity 3 description]",
+  },
 ];
 
 export default function Home() {
@@ -63,9 +77,13 @@ export default function Home() {
           </p>
           <Link
             href="/about"
-            className="inline-flex min-h-12.5 w-fit items-center justify-center rounded-full border-2 border-primary bg-primary px-5.5 py-3.25 font-extrabold text-secondary no-underline transition hover:-translate-y-0.5 hover:bg-transparent hover:text-primary"
+            className="group inline-flex min-h-12.5 w-fit items-center justify-center gap-2 rounded-full border-2 border-primary bg-primary px-5.5 py-3.25 font-extrabold text-secondary no-underline transition hover:-translate-y-0.5 hover:bg-transparent hover:text-primary"
           >
             Learn more about us
+            <LuArrowRight
+              aria-hidden="true"
+              className="size-5 transition-transform group-hover:translate-x-0.5"
+            />
           </Link>
         </div>
       </section>
@@ -83,10 +101,11 @@ export default function Home() {
           />
         </div>
         <div className="grid grid-cols-1 gap-4.5 md:grid-cols-3">
-          {activities.map(({ title, description }, index) => (
+          {activities.map(({ icon, title, description }, index) => (
             <NumberedCard
               key={title}
               number={index + 1}
+              icon={icon}
               title={title}
               description={description}
             />
