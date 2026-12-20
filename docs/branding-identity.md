@@ -67,8 +67,9 @@ Fonts are loaded via `next/font/google` in `app/layout.tsx` and bound to CSS var
 - **Hero / Page `h1`**: `clamp(3.2rem, 8vw, 7.5rem)` (`max-sm:text-[3.25rem]` in `SectionHeading`; `clamp(2.8rem, 8vw, 6rem)` on the `404` page).
 - **Section `h2`**: `clamp(2rem, 5vw, 4.2rem)`.
 - **Card `h3`**: `1.35rem`, bold.
+- **Mission / Vision**: Title at the section `h2` scale, centered, above a `1.1rem` content paragraph (no eyebrow).
 - **Eyebrow Labels**: `0.78rem`, uppercase, `font-extrabold` (`tracking-[0.14em]`) in `SectionHeading`, and `font-bold` (`tracking-[0.12em]`) in footer section headings.
-- **Lead / Intro Paragraphs**: `clamp(1.1rem, 2vw, 1.35rem)` on Home; `1.1rem` on About and `404`.
+- **Lead / Intro Paragraphs**: `clamp(1.1rem, 2vw, 1.35rem)` on Home; `1.1rem` on About (including Mission and Vision content) and `404`.
 
 ## 5. Voice, Tone & Presence
 

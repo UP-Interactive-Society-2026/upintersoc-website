@@ -25,6 +25,7 @@ Pages avoid monotony by alternating light and dark surface polarities with clear
 - **Cool Canvas, Deep Anchor**: Most reading surfaces sit on `secondary` (`#f3faff`) with `ink` (`#222222`) body text and `primary` (`#004771`) headings—softer than pure white, cooler than generic gray.
 - **Dual-Tone Components**: `SectionHeading` and `Eyebrow` support `light` (`blue` eyebrow + `primary` heading) and `dark` (`accent` `#f9f871` eyebrow + `secondary` `#f3faff` heading) modes.
 - **Alternating Card Cadence**: `NumberedCard` uses `even:bg-primary even:text-secondary` to create visual rhythm across 3-column grids (`What we do`, `Core values`) without introducing extra color noise.
+- **Centered Icon Cards**: `NumberedCard` content is center-aligned: a large circular icon badge (`size-24`, `bg-primary/10`; `bg-secondary/15` on even cards) sits above the bold title and muted description. Mission and Vision cards share the centered alignment, with the title (`h2` scale) larger than its content paragraph.
 - **Intentional Accent Restraint**: High-luminance `accent` (`#f9f871`) is reserved for dark `primary` backgrounds (dark section eyebrows, footer headings, footer hover and focus states), where it achieves strong contrast.
 
 ## 4. Soft Containers, Crisp Hairlines
@@ -32,7 +33,7 @@ Pages avoid monotony by alternating light and dark surface polarities with clear
 Elevation comes from surface color, border hairlines, and generous radii rather than drop shadows:
 
 - **Border-First Separation**: Sections, cards, and sticky bars rely on subtle `1px` borders (`border-primary/20` on light, `border-secondary/25` on dark) for clean structural boundaries.
-- **Pill & Large-Radius Forms**: Interactive targets (`ButtonLink`, navbar links, step badges) use `rounded-full`; content cards and feature panels use `rounded-xl`.
+- **Pill & Large-Radius Forms**: Interactive targets (`ButtonLink`, navbar links, icon badges) use `rounded-full`; content cards and feature panels use `rounded-xl`.
 - **Restrained Motion**: Hover states remain crisp and functional—primary pill buttons invert fill/text with a slight `-translate-y-0.5` lift, and view transitions are explicitly disabled (`animation: none !important`) to keep navigation immediate.
 
 ## 5. Mobile-First, Server-First & Accessible
