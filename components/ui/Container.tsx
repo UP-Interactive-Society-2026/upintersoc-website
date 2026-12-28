@@ -4,7 +4,7 @@ type ContainerProps = HTMLAttributes<HTMLElement> & {
   as?: "div" | "main" | "nav" | "section";
 };
 
-export default function Container({
+export function Container({
   as: Tag = "div",
   className = "",
   ...props

@@ -98,7 +98,13 @@ Headings and card text use balanced lines, so that no single word sits alone on 
 
 ## Phone menu
 
-The menu shows Home, About, and Contact at every screen size. We do not need a menu that opens and closes, or a component library, because all three links fit on a phone.
+When the screen is narrower than 768 pixels, a menu button with three lines replaces the links. The button opens a panel below the menu with Home, About, and Contact, one per row. On wider screens, the three links are always visible.
+
+- The logo is 44 pixels, and the name stays next to it, at every screen size. The menu is always 84 pixels high.
+- While the panel is open, the button shows an X.
+- The panel closes when the visitor selects a link, presses Escape, or selects anything outside it. Escape also moves the keyboard focus back to the button.
+- The link of the current page has a light Primary tint.
+- We wrote the menu ourselves. A component library is not necessary for three links.
 
 ## Components
 
@@ -106,6 +112,7 @@ The menu shows Home, About, and Contact at every screen size. We do not need a m
 | --- | --- | --- |
 | Button | Primary fill, Secondary text, fully rounded, 2 pixel border | Transparent fill, Primary text, moves up 2 pixels |
 | Menu link | Bold Primary text, fully rounded | Light Primary tint |
+| Menu button | 44 pixel circle with a 24 pixel Primary icon | Light Primary tint |
 | Card | 12 pixel corners, 1 pixel border in Primary at 20%, centered text, and an icon in a 64 pixel circle | No change |
 | Footer text link | Secondary text at 80% | Secondary text at 100% |
 | Social media link | 44 pixel circle with a thin border | Brighter border and icon |
@@ -115,12 +122,16 @@ The menu shows Home, About, and Contact at every screen size. We do not need a m
 - Do not use shadows for depth. Use borders and background colors.
 - Keyboard focus shows a 3 pixel outline with a 4 pixel gap. The outline is Primary on light backgrounds and Accent on the footer.
 
+## Keyboard
+
+The first press of Tab on each page shows a "Skip to main content" link in the top left corner. It moves past the menu to the content.
+
 ## Background and motion
 
 - The hero on Home and About has a thin 48 pixel grid. Home has a large ring in Blue, Teal, and Green, and a smaller ring. About has one ring in the same colors around the logo. CSS draws the grid and the rings, so they need no image files.
 - Hide decorative shapes from screen readers.
 - Use motion only for small hover changes. Pages change instantly, with no transition.
-- If a visitor asks their device for less motion, do not play looping animation.
+- If a visitor asks their device for less motion, do not play looping animation or smooth scrolling.
 
 ## Voice
 

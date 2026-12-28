@@ -1,10 +1,10 @@
-import Card, { type CardProps } from "@/components/ui/card";
-import SectionHeading from "@/components/ui/section-heading";
+import { Card, type CardProps } from "@/components/ui/Card";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 // Long text needs wide cards, so only the four short cards use two columns on
 // tablets.
 const columnStyles = {
-  2: "lg:grid-cols-2",
+  2: "lg:auto-rows-fr lg:grid-cols-2",
   3: "auto-rows-fr lg:grid-cols-3",
   4: "auto-rows-fr sm:grid-cols-2 lg:grid-cols-4",
 };
@@ -17,7 +17,7 @@ type CardSectionProps = {
   cards: CardProps[];
 };
 
-export default function CardSection({
+export function CardSection({
   id,
   eyebrow,
   title,

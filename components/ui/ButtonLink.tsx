@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-export default function ButtonLink({
+export function ButtonLink({
   className = "",
   ...props
 }: ComponentProps<typeof Link>) {

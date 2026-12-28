@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Eyebrow } from "@/components/ui/section-heading";
+import { Eyebrow } from "@/components/ui/SectionHeading";
 
 type PageIntroductionProps = {
   eyebrow?: string;
@@ -8,7 +8,7 @@ type PageIntroductionProps = {
   children?: ReactNode;
 };
 
-export default function PageIntroduction({
+export function PageIntroduction({
   eyebrow,
   title,
   introduction,

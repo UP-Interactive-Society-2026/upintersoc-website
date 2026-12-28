@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Red_Hat_Display } from "next/font/google";
-import Footer from "@/components/layout/footer";
-import NavigationBar from "@/components/layout/navigation-bar";
-import ScrollToTop from "@/components/layout/scroll-to-top";
+import { Footer } from "@/components/layout/Footer";
+import { NavigationBar } from "@/components/layout/NavigationBar";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,19 +18,28 @@ const redHatDisplay = Red_Hat_Display({
 
 export const metadata: Metadata = {
   title: {
-    default: "UP Interactive Society",
-    template: "%s | UP Interactive Society",
+    default: site.name,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "UP Interactive Society is the Computer Science student organization at UP Tacloban.",
+  description: site.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${redHatDisplay.variable}`}>
+    <html
+      lang="en"
+      className={`${inter.variable} ${redHatDisplay.variable}`}
+      // Next.js then turns off smooth scrolling while the page changes
+      data-scroll-behavior="smooth"
+    >
       <body className="min-h-screen bg-secondary font-sans text-ink antialiased">
+        <a
+          href="#main-content"
+          className="sr-only rounded-full bg-primary px-5.5 py-3.25 font-bold text-secondary focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:px-5.5 focus:py-3.25"
+        >
+          Skip to main content
+        </a>
         <NavigationBar />
-        <ScrollToTop />
         {children}
         <Footer />
       </body>

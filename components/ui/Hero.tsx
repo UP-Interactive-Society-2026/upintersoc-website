@@ -1,10 +1,10 @@
 import type { CSSProperties, ReactNode } from "react";
-import Container from "@/components/ui/container";
+import { Container } from "@/components/ui/Container";
 
 const heroBackgroundStyle: CSSProperties = {
   backgroundColor: "var(--color-secondary)",
   backgroundImage:
-    "linear-gradient(rgba(0, 71, 113, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 71, 113, 0.055) 1px, transparent 1px)",
+    "linear-gradient(color-mix(in srgb, var(--color-primary) 5.5%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 5.5%, transparent) 1px, transparent 1px)",
   backgroundSize: "48px 48px",
 };
 
@@ -37,12 +37,12 @@ const heroRingAfterStyle: CSSProperties = {
 };
 
 type HeroProps = {
-  fullHeight?: boolean;
+  full_height?: boolean;
   children: ReactNode;
 };
 
-export default function Hero({ fullHeight = false, children }: HeroProps) {
-  const height = fullHeight ? "min-h-[calc(100svh-var(--menu-height))]" : "";
+export function Hero({ full_height = false, children }: HeroProps) {
+  const height = full_height ? "min-h-[calc(100svh-var(--menu-height))]" : "";
 
   return (
     <section
@@ -50,7 +50,7 @@ export default function Hero({ fullHeight = false, children }: HeroProps) {
       style={heroBackgroundStyle}
     >
       {/* On a short hero, these rings would cross the text */}
-      {fullHeight && (
+      {full_height && (
         <>
           <div aria-hidden="true" style={heroRingBeforeStyle} />
           <div aria-hidden="true" style={heroRingAfterStyle} />

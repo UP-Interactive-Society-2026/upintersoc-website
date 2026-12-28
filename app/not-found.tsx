@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { LuHouse } from "react-icons/lu";
-import ButtonLink from "@/components/ui/button-link";
-import Container from "@/components/ui/container";
-import PageIntroduction from "@/components/ui/page-introduction";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Container } from "@/components/ui/Container";
+import { PageIntroduction } from "@/components/ui/PageIntroduction";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -131,7 +131,7 @@ function NotFoundBackground() {
 
 export default function NotFound() {
   return (
-    <main className="relative isolate overflow-hidden">
+    <main id="main-content" className="relative isolate overflow-hidden">
       <NotFoundBackground />
       <Container className="grid min-h-[calc(100svh-var(--menu-height))] items-center gap-8 py-section md:grid-cols-2 md:gap-16">
         <PageIntroduction

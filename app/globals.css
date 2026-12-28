@@ -65,17 +65,18 @@
 
 html {
   /* Menu height plus its 1 pixel border, for blocks that fill the screen */
-  --menu-height: 73px;
-  scroll-behavior: smooth;
+  --menu-height: 85px;
+  /* Keeps the target of a link such as #contact below the sticky menu */
+  scroll-padding-top: var(--menu-height);
 }
 
-@media (width >= 40rem) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    --menu-height: 85px;
+    scroll-behavior: smooth;
   }
 }
 
-a:focus-visible {
+:is(a, button):focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 4px;
 }

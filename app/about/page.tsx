@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import {
-  LuEye,
-  LuHandshake,
-  LuHeart,
-  LuLightbulb,
-  LuShieldCheck,
-  LuTarget,
-} from "react-icons/lu";
-import CardSection from "@/components/ui/card-section";
-import Container from "@/components/ui/container";
-import Hero from "@/components/ui/hero";
-import LogoEmblem from "@/components/ui/logo-emblem";
-import PageIntroduction from "@/components/ui/page-introduction";
+import type { CardProps } from "@/components/ui/Card";
+import { CardSection } from "@/components/ui/CardSection";
+import { Container } from "@/components/ui/Container";
+import { Hero } from "@/components/ui/Hero";
+import { LogoEmblem } from "@/components/ui/LogoEmblem";
+import { PageIntroduction } from "@/components/ui/PageIntroduction";
 import { about } from "@/content/about";
 
 export const metadata: Metadata = {
@@ -20,21 +13,14 @@ export const metadata: Metadata = {
     "Read about the mission, vision, and core values of UP Interactive Society, the Computer Science student organization at UP Tacloban.",
 };
 
-const pillars = [
-  { icon: LuTarget, title: "Mission", description: about.mission },
-  { icon: LuEye, title: "Vision", description: about.vision },
+const pillars: CardProps[] = [
+  { icon: "target", title: "Mission", description: about.mission },
+  { icon: "eye", title: "Vision", description: about.vision },
 ];
-
-const valueIcons = [LuLightbulb, LuHandshake, LuHeart, LuShieldCheck];
-
-const values = about.values.map((value, index) => ({
-  ...value,
-  icon: valueIcons[index],
-}));
 
 export default function About() {
   return (
-    <main>
+    <main id="main-content">
       <Hero>
         <div className="flex items-center justify-between lg:gap-24">
           <PageIntroduction
@@ -59,7 +45,7 @@ export default function About() {
           eyebrow="What guides us"
           title="Core values"
           columns={4}
-          cards={values}
+          cards={about.values}
         />
       </Container>
     </main>

@@ -12,11 +12,7 @@ type SectionHeadingProps = {
   id: string;
 };
 
-export default function SectionHeading({
-  eyebrow,
-  title,
-  id,
-}: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, id }: SectionHeadingProps) {
   return (
     <>
       <Eyebrow>{eyebrow}</Eyebrow>

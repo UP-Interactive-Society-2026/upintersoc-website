@@ -3,9 +3,10 @@ import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import { LuMail, LuMapPin } from "react-icons/lu";
-import PageLink from "@/components/layout/page-link";
-import Container from "@/components/ui/container";
+import { PageLink } from "@/components/layout/PageLink";
+import { Container } from "@/components/ui/Container";
 import { contact } from "@/content/contact";
+import { site } from "@/content/site";
 
 type FooterLink = {
   label: string;
@@ -14,26 +15,17 @@ type FooterLink = {
   icon?: IconType;
 };
 
-const socialLinks: FooterLink[] = [
-  {
-    label: "Facebook",
-    href: "https://www.facebook.com/upintersoc",
-    external: true,
-    icon: FaFacebookF,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/upintersoc",
-    external: true,
-    icon: FaInstagram,
-  },
-  {
-    label: "X",
-    href: "https://x.com/upintersoc",
-    external: true,
-    icon: FaXTwitter,
-  },
-];
+const socialIcons = {
+  facebook: FaFacebookF,
+  instagram: FaInstagram,
+  x: FaXTwitter,
+};
+
+const socialLinks: FooterLink[] = contact.social_links.map((link) => ({
+  ...link,
+  icon: socialIcons[link.icon],
+  external: true,
+}));
 
 const quickLinks: FooterLink[] = [
   { label: "Home", href: "/" },
@@ -55,18 +47,18 @@ function FooterAnchor({
   href,
   external,
   icon: Icon,
-  iconOnly = false,
+  icon_only = false,
   className,
-}: FooterLink & { className: string; iconOnly?: boolean }) {
+}: FooterLink & { className: string; icon_only?: boolean }) {
   const content = (
     <>
       {Icon && (
         <Icon
           aria-hidden="true"
-          className={iconOnly ? "size-5" : "mt-1 size-4 shrink-0"}
+          className={icon_only ? "size-5" : "mt-1 size-4 shrink-0"}
         />
       )}
-      {iconOnly ? <span className="sr-only">{label}</span> : label}
+      {icon_only ? <span className="sr-only">{label}</span> : label}
     </>
   );
 
@@ -83,7 +75,7 @@ function FooterAnchor({
       <a
         className={className}
         href={href}
-        title={iconOnly ? label : undefined}
+        title={icon_only ? label : undefined}
         target="_blank"
         rel="noopener noreferrer"
       >
@@ -124,7 +116,7 @@ function FooterSection({
   );
 }
 
-export default function Footer() {
+export function Footer() {
   return (
     <footer
       className="relative isolate overflow-hidden bg-primary text-secondary"
@@ -140,18 +132,18 @@ export default function Footer() {
           <section aria-labelledby="footer-heading">
             <div className="flex items-center gap-4">
               <Image
-                src="/Intersoc Official Logo.png"
+                src={site.logo}
                 alt=""
                 width={56}
                 height={56}
                 className="h-10 w-auto shrink-0 sm:h-12"
               />
               <h2 className="text-card" id="footer-heading">
-                UP Interactive Society
+                {site.name}
               </h2>
             </div>
             <p className="mt-4 max-w-md text-balance text-secondary/80">
-              The BS Computer Science student organization at UP Tacloban.
+              {site.tagline}
             </p>
           </section>
 
@@ -165,7 +157,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <FooterAnchor
                     {...link}
-                    iconOnly
+                    icon_only
                     className={socialLinkClassName}
                   />
                 </li>
@@ -201,7 +193,7 @@ export default function Footer() {
       </Container>
 
       <Container className="border-t border-secondary/20 py-6 text-label text-secondary/70">
-        <p>© UP Interactive Society</p>
+        <p>© {site.name}</p>
       </Container>
     </footer>
   );

@@ -1,12 +1,38 @@
-import type { IconType } from "react-icons";
+import {
+  LuCode,
+  LuEye,
+  LuGlobe,
+  LuHandshake,
+  LuHeart,
+  LuLightbulb,
+  LuShieldCheck,
+  LuTarget,
+  LuUsers,
+} from "react-icons/lu";
+
+// Files in content/ choose an icon by name, so a new card cannot get a missing
+// or wrong icon. The type check rejects a name that is not in this list.
+const icons = {
+  code: LuCode,
+  eye: LuEye,
+  globe: LuGlobe,
+  handshake: LuHandshake,
+  heart: LuHeart,
+  lightbulb: LuLightbulb,
+  shield: LuShieldCheck,
+  target: LuTarget,
+  users: LuUsers,
+};
 
 export type CardProps = {
-  icon: IconType;
+  icon: keyof typeof icons;
   title: string;
   description: string;
 };
 
-export default function Card({ icon: Icon, title, description }: CardProps) {
+export function Card({ icon, title, description }: CardProps) {
+  const Icon = icons[icon];
+
   return (
     <li className="group rounded-xl border border-primary/20 bg-secondary/88 p-7 text-center even:bg-primary even:text-secondary">
       <span

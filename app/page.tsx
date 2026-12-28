@@ -1,22 +1,15 @@
-import { LuArrowRight, LuCode, LuGlobe, LuUsers } from "react-icons/lu";
-import ButtonLink from "@/components/ui/button-link";
-import CardSection from "@/components/ui/card-section";
-import Container from "@/components/ui/container";
-import Hero from "@/components/ui/hero";
-import PageIntroduction from "@/components/ui/page-introduction";
+import { LuArrowRight } from "react-icons/lu";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { CardSection } from "@/components/ui/CardSection";
+import { Container } from "@/components/ui/Container";
+import { Hero } from "@/components/ui/Hero";
+import { PageIntroduction } from "@/components/ui/PageIntroduction";
 import { home } from "@/content/home";
-
-const activityIcons = [LuCode, LuUsers, LuGlobe];
-
-const activities = home.activities.map((activity, index) => ({
-  ...activity,
-  icon: activityIcons[index],
-}));
 
 export default function Home() {
   return (
-    <main>
-      <Hero fullHeight>
+    <main id="main-content">
+      <Hero full_height>
         <PageIntroduction
           title={home.headline}
           introduction={home.introduction}
@@ -37,7 +30,7 @@ export default function Home() {
           eyebrow="Our organization"
           title="What we do"
           columns={3}
-          cards={activities}
+          cards={home.activities}
         />
       </Container>
     </main>
