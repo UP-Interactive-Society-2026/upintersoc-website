@@ -27,9 +27,11 @@ GitHub runs four checks on each pull request. To find problems before you push, 
 
 If Prettier fails, run `npm run format`. It corrects the files for you.
 
+If you change `next.config.ts`, `wrangler.jsonc`, or a package version, also run `npm run cloudflare:preview`. It runs the site on your computer in the same way as Cloudflare.
+
 ## From pull request to live site
 
-The hosting service is not connected yet, so there are no preview links and no live site. Until then, QA runs the branch on a computer. The [README](README.md) explains how.
+The hosting service is [Cloudflare](docs/adr/0002-host-on-cloudflare.md). It is not connected yet, so there are no preview links and no live site. Until then, QA runs the branch on a computer. The [README](README.md) explains how.
 
 After the hosting service is connected, each change follows these steps:
 

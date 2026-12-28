@@ -30,7 +30,7 @@ export function NavigationBar() {
         </PageLink>
 
         {/* The menu reads the current address, which is not known in advance on
-            a dynamic route. Without Suspense, the build of such a route fails. */}
+            a dynamic route. Suspense lets the rest of such a page load first. */}
         <Suspense>
           <NavigationMenu />
         </Suspense>
