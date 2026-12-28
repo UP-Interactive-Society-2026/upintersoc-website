@@ -1,1 +1,120 @@
 @import "tailwindcss";
+
+@theme static {
+  /* Only brand colors exist: this removes Tailwind's default palette */
+  --color-*: initial;
+
+  /* Primary */
+  --color-primary: #004771;
+  --color-blue: #006f93;
+  --color-teal: #00989f;
+  --color-green: #00be94;
+  --color-lime: #8fdf7e;
+
+  /* Accent */
+  --color-accent: #f9f871;
+  --color-amber: #e19f20;
+  --color-brown: #8a7356;
+
+  /* Body */
+  --color-ink: #222222; /* Body (black) */
+  --color-secondary: #f3faff; /* Body (white), the page background */
+
+  /* Text scale: each level is clearly smaller than the one above it */
+  --text-title: clamp(2.5rem, 5vw, 3.5rem);
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.03em;
+  --text-section: clamp(1.875rem, 4vw, 2.5rem);
+  --text-section--line-height: 1.15;
+  --text-section--letter-spacing: -0.02em;
+  --text-card: 1.5rem;
+  --text-card--line-height: 1.25;
+  --text-card--letter-spacing: -0.01em;
+  --text-lead: clamp(1.125rem, 2vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-menu: 0.9375rem;
+  --text-menu--line-height: 1.5;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.5;
+
+  /* Vertical space around and between all page sections: 56 to 72 pixels */
+  --spacing-section: clamp(3.5rem, 8vw, 4.5rem);
+
+  /* Longest comfortable line for introduction text */
+  --container-lead: 38rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-red-hat-display);
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-red-hat-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+html {
+  /* Menu height plus its 1 pixel border, for blocks that fill the screen */
+  --menu-height: 85px;
+  /* Keeps the target of a link such as #contact below the sticky menu */
+  scroll-padding-top: var(--menu-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:is(a, button):focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+footer a:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+::view-transition-old(*),
+::view-transition-new(*),
+::view-transition-group(*) {
+  animation: none !important;
+}
+
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-primary);
+  border: 3px solid var(--color-secondary);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-blue);
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-primary) var(--color-secondary);
+  }
+}
