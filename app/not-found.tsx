@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import { LuHouse } from "react-icons/lu";
 import ButtonLink from "@/components/ui/button-link";
 import Container from "@/components/ui/container";
-import { Eyebrow } from "@/components/ui/section-heading";
+import PageIntroduction from "@/components/ui/page-introduction";
+
+export const metadata: Metadata = {
+  title: "Page not found",
+  description: "This page does not exist. Go back to the Home page.",
+};
 
 // Empty dashed pages scattered around: pages that were not found
 const pages = [
@@ -127,21 +133,17 @@ export default function NotFound() {
   return (
     <main className="relative isolate overflow-hidden">
       <NotFoundBackground />
-      <Container className="grid min-h-[calc(100vh-84px)] items-center gap-8 py-16 md:grid-cols-2 md:gap-16">
-        <div>
-          <Eyebrow>Lost in the network</Eyebrow>
-          <h1 className="text-[clamp(2.8rem,8vw,6rem)] leading-[0.94] tracking-[-0.06em] text-primary">
-            Page not found
-          </h1>
-          <p className="mt-6 mb-8 max-w-120 text-[1.1rem]">
-            The address may be misspelled, or the page may have moved. Go back
-            to the Home page to find what you need.
-          </p>
+      <Container className="grid min-h-[calc(100svh-var(--menu-height))] items-center gap-8 py-section md:grid-cols-2 md:gap-16">
+        <PageIntroduction
+          eyebrow="Lost in the network"
+          title="Page not found"
+          introduction="The address may be misspelled, or the page may have moved. Go back to the Home page to find what you need."
+        >
           <ButtonLink href="/">
             <LuHouse aria-hidden="true" className="size-5" />
             Go to the Home page
           </ButtonLink>
-        </div>
+        </PageIntroduction>
 
         <p
           className="order-first text-[clamp(7rem,22vw,16rem)] leading-[0.8] font-black text-teal/20 md:order-last md:text-right"
