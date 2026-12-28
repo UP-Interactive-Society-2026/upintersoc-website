@@ -1,10 +1,11 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { FaFacebookF, FaInstagram, FaXTwitter } from "react-icons/fa6";
 import { LuMail, LuMapPin } from "react-icons/lu";
+import PageLink from "@/components/layout/page-link";
 import Container from "@/components/ui/container";
+import { contact } from "@/content/contact";
 
 type FooterLink = {
   label: string;
@@ -39,9 +40,9 @@ const quickLinks: FooterLink[] = [
   { label: "About", href: "/about" },
 ];
 
-const contactDetails = [
-  { icon: LuMail, text: "[Email address]" },
-  { icon: LuMapPin, text: "UP Tacloban" },
+const contactDetails: FooterLink[] = [
+  { icon: LuMail, label: contact.email, href: `mailto:${contact.email}` },
+  { icon: LuMapPin, label: contact.address, href: contact.map, external: true },
 ];
 
 const textLinkClassName = "opacity-80 transition-opacity hover:opacity-100";
@@ -62,12 +63,20 @@ function FooterAnchor({
       {Icon && (
         <Icon
           aria-hidden="true"
-          className={iconOnly ? "size-5" : "size-4 shrink-0"}
+          className={iconOnly ? "size-5" : "mt-1 size-4 shrink-0"}
         />
       )}
       {iconOnly ? <span className="sr-only">{label}</span> : label}
     </>
   );
+
+  if (href.startsWith("mailto:")) {
+    return (
+      <a className={className} href={href}>
+        {content}
+      </a>
+    );
+  }
 
   if (external) {
     return (
@@ -85,9 +94,9 @@ function FooterAnchor({
   }
 
   return (
-    <Link className={className} href={href}>
+    <PageLink className={className} href={href}>
       {content}
-    </Link>
+    </PageLink>
   );
 }
 
@@ -105,7 +114,7 @@ function FooterSection({
   return (
     <section aria-labelledby={id} className={className}>
       <h2
-        className="mb-4.5 text-[0.78rem] font-bold tracking-[0.12em] text-secondary uppercase"
+        className="mb-4.5 font-sans text-label font-extrabold tracking-[0.14em] text-secondary uppercase"
         id={id}
       >
         {title}
@@ -126,7 +135,7 @@ export default function Footer() {
         className="h-1.5 bg-[linear-gradient(to_right,var(--color-blue),var(--color-teal),var(--color-green),var(--color-lime))]"
       />
 
-      <Container className="grid gap-12 pt-16 pb-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+      <Container className="grid gap-12 py-section lg:grid-cols-[1.2fr_1fr] lg:gap-20">
         <div>
           <section aria-labelledby="footer-heading">
             <div className="flex items-center gap-4">
@@ -137,14 +146,11 @@ export default function Footer() {
                 height={56}
                 className="h-10 w-auto shrink-0 sm:h-12"
               />
-              <h2
-                className="text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.1] tracking-[-0.02em]"
-                id="footer-heading"
-              >
+              <h2 className="text-card" id="footer-heading">
                 UP Interactive Society
               </h2>
             </div>
-            <p className="mt-4 max-w-md text-[1.05rem] text-secondary/80">
+            <p className="mt-4 max-w-md text-balance text-secondary/80">
               The BS Computer Science student organization at UP Tacloban.
             </p>
           </section>
@@ -168,7 +174,7 @@ export default function Footer() {
           </FooterSection>
         </div>
 
-        <div className="grid grid-cols-2 content-start gap-8">
+        <div className="grid content-start gap-10 sm:grid-cols-[auto_1fr] sm:gap-16">
           <FooterSection id="quick-links-heading" title="Quick links">
             <ul className="grid gap-2">
               {quickLinks.map((link) => (
@@ -181,10 +187,12 @@ export default function Footer() {
 
           <FooterSection id="contact-heading" title="Contact">
             <address className="grid gap-2 not-italic">
-              {contactDetails.map(({ icon: Icon, text }) => (
-                <p key={text} className="flex items-start gap-2.5">
-                  <Icon aria-hidden="true" className="mt-1 size-4 shrink-0" />
-                  {text}
+              {contactDetails.map((link) => (
+                <p key={link.href}>
+                  <FooterAnchor
+                    {...link}
+                    className={`inline-flex items-start gap-2.5 ${textLinkClassName}`}
+                  />
                 </p>
               ))}
             </address>
@@ -192,7 +200,7 @@ export default function Footer() {
         </div>
       </Container>
 
-      <Container className="border-t border-secondary/20 py-6 text-[0.82rem] text-secondary/70">
+      <Container className="border-t border-secondary/20 py-6 text-label text-secondary/70">
         <p>© UP Interactive Society</p>
       </Container>
     </footer>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import PageLink from "@/components/layout/page-link";
 import Container from "@/components/ui/container";
 
 const links = [
@@ -9,7 +9,7 @@ const links = [
 ];
 
 const linkClassName =
-  "inline-block rounded-full px-2 py-2.5 text-[0.86rem] font-bold hover:bg-primary/8 sm:px-3.5 sm:text-[0.94rem]";
+  "inline-block rounded-full px-2 py-2.5 text-menu font-bold hover:bg-primary/8 sm:px-3.5";
 
 export default function NavigationBar() {
   return (
@@ -19,7 +19,7 @@ export default function NavigationBar() {
         className="flex min-h-18 items-center justify-between gap-8 sm:min-h-21"
         aria-label="Main navigation"
       >
-        <Link
+        <PageLink
           className="inline-flex items-center gap-3 font-bold"
           href="/"
           aria-label="UP Interactive Society home"
@@ -32,10 +32,10 @@ export default function NavigationBar() {
             className="h-9.5 w-auto sm:h-11"
             priority
           />
-          <span className="hidden text-[0.95rem] tracking-[0.02em] sm:block">
+          <span className="hidden text-menu tracking-[0.02em] sm:block">
             UP Interactive Society
           </span>
-        </Link>
+        </PageLink>
 
         <ul className="flex items-center gap-0.5 sm:gap-2">
           {links.map(({ label, href }) => (
@@ -45,9 +45,9 @@ export default function NavigationBar() {
                   {label}
                 </a>
               ) : (
-                <Link className={linkClassName} href={href}>
+                <PageLink className={linkClassName} href={href}>
                   {label}
-                </Link>
+                </PageLink>
               )}
             </li>
           ))}

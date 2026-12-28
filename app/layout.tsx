@@ -17,7 +17,10 @@ const redHatDisplay = Red_Hat_Display({
 });
 
 export const metadata: Metadata = {
-  title: "UP Interactive Society",
+  title: {
+    default: "UP Interactive Society",
+    template: "%s | UP Interactive Society",
+  },
   description:
     "UP Interactive Society is the Computer Science student organization at UP Tacloban.",
 };
