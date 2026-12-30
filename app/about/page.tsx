@@ -5,6 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Hero } from "@/components/ui/Hero";
 import { LogoEmblem } from "@/components/ui/LogoEmblem";
 import { PageIntroduction } from "@/components/ui/PageIntroduction";
+import { SectionBands } from "@/components/ui/SectionBands";
 import { about } from "@/content/about";
 
 export const metadata: Metadata = {
@@ -32,22 +33,27 @@ export default function About() {
         </div>
       </Hero>
 
-      <Container className="grid gap-section py-section">
-        <CardSection
-          id="purpose-title"
-          eyebrow="Our purpose"
-          title="Mission and vision"
-          columns={2}
-          cards={pillars}
-        />
-        <CardSection
-          id="values-title"
-          eyebrow="What guides us"
-          title="Core values"
-          columns={4}
-          cards={about.values}
-        />
-      </Container>
+      <SectionBands>
+        <Container>
+          <CardSection
+            id="purpose-title"
+            eyebrow="Our purpose"
+            title="Mission and vision"
+            columns={2}
+            cards={pillars}
+          />
+        </Container>
+
+        <Container>
+          <CardSection
+            id="values-title"
+            eyebrow="What guides us"
+            title="Core values"
+            columns={4}
+            cards={about.values}
+          />
+        </Container>
+      </SectionBands>
     </main>
   );
 }
