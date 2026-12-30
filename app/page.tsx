@@ -4,6 +4,7 @@ import { CardSection } from "@/components/ui/CardSection";
 import { Container } from "@/components/ui/Container";
 import { Hero } from "@/components/ui/Hero";
 import { PageIntroduction } from "@/components/ui/PageIntroduction";
+import { SectionBands } from "@/components/ui/SectionBands";
 import { home } from "@/content/home";
 
 export default function Home() {
@@ -24,15 +25,21 @@ export default function Home() {
         </PageIntroduction>
       </Hero>
 
-      <Container className="py-section">
-        <CardSection
-          id="activities-title"
-          eyebrow="Our organization"
-          title="What we do"
-          columns={3}
-          cards={home.activities}
-        />
-      </Container>
+      {/* Give each new section its own <Container>, because SectionBands
+        alternates the background per direct child. Leave out background and
+        vertical padding, which the band already sets. Use a unique id, so that
+        screen readers can match each section to its title. */}
+      <SectionBands>
+        <Container>
+          <CardSection
+            id="activities-title"
+            eyebrow="Our organization"
+            title="What we do"
+            columns={3}
+            cards={home.activities}
+          />
+        </Container>
+      </SectionBands>
     </main>
   );
 }
